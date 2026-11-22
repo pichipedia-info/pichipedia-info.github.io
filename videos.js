@@ -1,5 +1,49 @@
 const videos = [
-    {
+  {
+  title: "完璧すぎる退出www#からぴち #minecraft",
+  type: "ショート",
+  members: [],
+  series: [],
+  collab: [],
+  videoId: "jf2gCUJp3Jw",
+  url: "https://www.youtube.com/watch?v=jf2gCUJp3Jw",
+  date: "2026-11-16",
+  duration: "0:58"
+},
+  {
+  title: "おかしなリンゴだらけの世界でRINGO！？",
+  type: "動画",
+  members: ["じゃぱぱ","どぬく","ヒロ"],
+  series: ["BINGO"],
+  collab: [],
+  videoId: "UA3v5lkZNjQ",
+  url: "https://www.youtube.com/watch?v=UA3v5lkZNjQ",
+  date: "2026-11-20",
+  duration: "44:42"
+},
+  {
+  title: "シルエットクイズ！わかるかな？#からぴち #minecraft",
+  type: "ショート",
+  members: [],
+  series: [],
+  collab: [],
+  videoId: "qLiXfxHaMZU",
+  url: "https://www.youtube.com/watch?v=qLiXfxHaMZU",
+  date: "2026-11-20",
+  duration: "0:32"
+},
+  {
+  title: "じゃぱぱによるメンバーアフレコ#からぴち #minecraft",
+  type: "ショート",
+  members: [],
+  series: [],
+  collab: [],
+  videoId: "1tUb-yTV7Rk",
+  url: "https://www.youtube.com/watch?v=1tUb-yTV7Rk",
+  date: "2026-11-20",
+  duration: "0:41"
+},
+  {
   title: "※良い子はマネしないでね!!#からぴち #minecraft",
   type: "ショート",
   members: [],
