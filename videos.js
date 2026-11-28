@@ -1,5 +1,16 @@
 const videos = [
   {
+  title: "返礼品でぶっ倒せ！ふるさと納税PVP",
+  type: "動画",
+  members: ["じゃぱぱ","たっつん","シヴァ","どぬく","ヒロ"],
+  series: ["PVP"],
+  collab: [],
+  videoId: "dola3oQnslA",
+  url: "https://www.youtube.com/watch?v=dola3oQnslA",
+  date: "2026-11-27",
+  duration: "43:53"
+},
+  {
   title: "完璧すぎる退出www#からぴち #minecraft",
   type: "ショート",
   members: [],
