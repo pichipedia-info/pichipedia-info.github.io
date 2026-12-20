@@ -1,4 +1,48 @@
 const videos = [
+   {
+  title: "いい子にお留守番をしよう😅🏠💦【からぴちコラボ】【たまちゃん】",
+  type: "動画",
+  members: ["たっつん","ゆあん","えと","なおきり","もふ"],
+  series: [],
+  collab: ["TAMAchan"],
+  videoId: "wuWfQibN1cY",
+  url: "https://www.youtube.com/watch?v=wuWfQibN1cY",
+  date: "2026-12-18",
+  duration: "52:43"
+},
+  {
+  title: "夏コラ女子組で『ヒロイン / back number 』歌ってみた❄【たま × のあ × えと × ひなこ】",
+  type: "動画",
+  members: ["のあ","えと"],
+  series: ["歌ってみた"],
+  collab: ["ぷちひなフレンズ","TAMAchan"],
+  videoId: "Y7U8mzJMsuM",
+  url: "https://www.youtube.com/watch?v=Y7U8mzJMsuM",
+  date: "2026-12-19",
+  duration: "4:30"
+},
+  {
+  title: "まもなく始まる人形屋敷2に備えてください。【マインクラフト】【人形屋敷 総まとめ】",
+  type: "動画",
+  members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
+  series: ["人形屋敷"],
+  collab: [],
+  videoId: "AhexigtLUfw",
+  url: "https://www.youtube.com/watch?v=AhexigtLUfw",
+  date: "2026-12-11",
+  duration: "15:47"
+},
+  {
+  title: "巨大な城が歩いてくる世界で村を守れ！【マインクラフト】",
+  type: "動画",
+  members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","もふ"],
+  series: [],
+  collab: [],
+  videoId: "SPqJM-94pTo",
+  url: "https://www.youtube.com/watch?v=SPqJM-94pTo",
+  date: "2026-12-18",
+  duration: "43:15"
+},
   {
   title: "返礼品でぶっ倒せ！ふるさと納税PVP",
   type: "動画",
