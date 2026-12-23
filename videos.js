@@ -1,5 +1,16 @@
-const videos = [
-   {
+const videos = [   
+  {
+  title: "【0話】おかえりなさい。【人形屋敷Ⅱ】",
+  type: "動画",
+  members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
+  series: ["人形屋敷"],
+  collab: [],
+  videoId: "Bg19y4Nnryc",
+  url: "https://www.youtube.com/watch?v=Bg19y4Nnryc",
+  date: "2026-12-23",
+  duration: "20:02"
+}, 
+  {
   title: "いい子にお留守番をしよう😅🏠💦【からぴちコラボ】【たまちゃん】",
   type: "動画",
   members: ["たっつん","ゆあん","えと","なおきり","もふ"],
