@@ -1,4 +1,26 @@
-const videos = [   
+const videos = [
+  {
+  title: "「赤い袋はあけないでください」雪にかくれたゴミ処理場のヒミツ【マインクラフト】",
+  type: "動画",
+  members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
+  series: [],
+  collab: [],
+  videoId: "PX8DjS9-Mr8",
+  url: "https://www.youtube.com/watch?v=PX8DjS9-Mr8",
+  date: "2026-12-26",
+  duration: "29:27"
+},
+  {
+  title: "来年のお知らせ！！！！！！！！",
+  type: "動画",
+  members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
+  series: [],
+  collab: [],
+  videoId: "BDorneAD0AU",
+  url: "https://www.youtube.com/watch?v=BDorneAD0AU",
+  date: "2026-12-27",
+  duration: "2:31"
+},  
   {
   title: "【0話】おかえりなさい。【人形屋敷Ⅱ】",
   type: "動画",
