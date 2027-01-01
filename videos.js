@@ -1,5 +1,27 @@
 const videos = [
   {
+  title: "【1話】お人形さんが起きました。【人形屋敷Ⅱ】",
+  type: "動画",
+  members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
+  series: ["人形屋敷"],
+  collab: [],
+  videoId: "ATZsXHF_2uw",
+  url: "https://www.youtube.com/watch?v=ATZsXHF_2uw",
+  date: "2026-12-30",
+  duration: "22:41"
+},
+  {
+  title: "2026年からの脱出する【マインクラフト】",
+  type: "動画",
+  members: [],
+  series: [],
+  collab: [],
+  videoId: "P90aG3iCfrE",
+  url: "https://www.youtube.com/watch?v=P90aG3iCfrE",
+  date: "2026-12-31",
+  duration: "42:06"
+},
+  {
   title: "「赤い袋はあけないでください」雪にかくれたゴミ処理場のヒミツ【マインクラフト】",
   type: "動画",
   members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
