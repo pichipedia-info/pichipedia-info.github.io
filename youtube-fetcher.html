@@ -33,9 +33,39 @@
 }
 
     
+.title-edit-list {
+  margin-top: 16px;
+}
+
+.title-edit-item {
+  background: #fffaf3;
+  border: 1px solid #ffd7bd;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.title-edit-item input {
+  width: 95%;
+  box-sizing: border-box;
+}
+
+.title-edited {
+  color: #e07838;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.title-edit-item button {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+    
   </style>
 </head>
-<body>
+
+  
+  <body>
   <h1>🍑YouTube動画取得ツール</h1>
 
   <p>取得期間</p>
@@ -63,6 +93,25 @@
   <button onclick="copyOutput()">コピー</button>
 
   <p id="status"></p>
+
+  
+<div class="box">
+  <h2>🍑 取得動画タイトル編集</h2>
+  <p>タイトルまたは動画IDで検索して、変更したい動画を探してね。</p>
+
+  <input
+    id="titleEditSearch"
+    type="text"
+    style="width:90%;"
+    placeholder="タイトル・動画IDで検索"
+    oninput="renderTitleEditList()"
+  >
+
+  <div id="titleEditList" class="title-edit-list">
+    まず動画を取得してね。
+  </div>
+</div>
+
 
   <h2 id="outputTitle">TSV</h2>
   <textarea id="output" placeholder="ここに出力されます"></textarea>
@@ -148,6 +197,15 @@
     let manualPreviewVideo = null;
     let manuallyAddedVideos = [];
     let editingManualIndex = null;
+    let titleOverrides = {};
+try {
+  titleOverrides = JSON.parse(
+    localStorage.getItem("pichipediaTitleOverrides") || "{}"
+  );
+} catch {
+  titleOverrides = {};
+}
+
 
     const memberOrder = [
       "じゃぱぱ", "のあ", "たっつん", "ゆあん",
@@ -322,17 +380,23 @@ data.items.forEach(item => {
 
         const videoIds = allItems.map(item => item.id.videoId);
         const details = await fetchVideoDetails(videoIds);
+        let videos = allItems.map(item => {
+  const videoId = item.id.videoId;
+  const apiTitle =
+    details[videoId]?.title || decodeHtml(item.snippet.title);
 
-        let videos = allItems.map(item => ({
-          title: details[item.id.videoId]?.title || decodeHtml(item.snippet.title),
-          type: "動画",
-          members: "",
-          series: [],
-          collab: [],
-          videoId: item.id.videoId,
-          date: details[item.id.videoId]?.date || item.snippet.publishedAt.slice(0, 10),
-          durationSeconds: details[item.id.videoId]?.durationSeconds || 0
-        }));
+  return {
+    title: titleOverrides[videoId] ?? apiTitle,
+    originalTitle: apiTitle,
+    type: "動画",
+    members: "",
+    series: [],
+    collab: [],
+    videoId: videoId,
+    date: details[videoId]?.date || item.snippet.publishedAt.slice(0, 10),
+    durationSeconds: details[videoId]?.durationSeconds || 0
+  };
+});
 
         videos.sort((a, b) => a.date.localeCompare(b.date));
 
@@ -349,6 +413,143 @@ data.items.forEach(item => {
         currentExcludedVideos = excludedVideos;
 
         renderOutputs();
+        
+function renderTitleEditList() {
+  const list = document.getElementById("titleEditList");
+  const search = document.getElementById("titleEditSearch");
+
+  if (!list) return;
+
+  const query = search.value.trim().toLowerCase();
+
+  if (!query) {
+    list.textContent = "動画を検索すると編集できるよ。";
+    return;
+  }
+
+  const manualIds = new Set(
+    manuallyAddedVideos.map(v => v.videoId)
+  );
+
+  const results = currentVideos.filter(v =>
+    !manualIds.has(v.videoId) &&
+    (
+      v.title.toLowerCase().includes(query) ||
+      v.videoId.toLowerCase().includes(query)
+    )
+  );
+
+  list.innerHTML = "";
+
+  if (results.length === 0) {
+    list.textContent = "該当する動画がありません。";
+    return;
+  }
+
+  results.slice(0, 30).forEach(video => {
+    const div = document.createElement("div");
+    div.className = "title-edit-item";
+
+    const heading = document.createElement("strong");
+    heading.textContent = video.title;
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = video.title;
+
+    const id = document.createElement("div");
+    id.textContent = "videoId：" + video.videoId;
+
+    const status = document.createElement("div");
+    status.className = "title-edited";
+
+    function updateStatus() {
+      status.textContent =
+        titleOverrides[video.videoId] !== undefined
+          ? "手動修正済み"
+          : "API取得タイトル";
+    }
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "タイトルを保存";
+
+    saveButton.onclick = () => {
+      const newTitle = input.value.trim();
+
+      if (!newTitle) {
+        alert("タイトルを入力してね。");
+        return;
+      }
+
+      const target = currentVideos.find(
+        v => v.videoId === video.videoId
+      );
+
+      if (!target) return;
+
+      if (newTitle === target.originalTitle) {
+        delete titleOverrides[video.videoId];
+      } else {
+        titleOverrides[video.videoId] = newTitle;
+      }
+
+      localStorage.setItem(
+        "pichipediaTitleOverrides",
+        JSON.stringify(titleOverrides)
+      );
+
+      target.title = newTitle;
+
+      renderOutputs();
+      renderTitleEditList();
+
+      alert("タイトルを保存したよ！");
+    };
+
+    const resetButton = document.createElement("button");
+    resetButton.textContent = "API取得タイトルに戻す";
+
+    resetButton.onclick = () => {
+      const target = currentVideos.find(
+        v => v.videoId === video.videoId
+      );
+
+      if (!target) return;
+
+      delete titleOverrides[video.videoId];
+
+      localStorage.setItem(
+        "pichipediaTitleOverrides",
+        JSON.stringify(titleOverrides)
+      );
+
+      target.title = target.originalTitle;
+
+      renderOutputs();
+      renderTitleEditList();
+    };
+
+    updateStatus();
+
+    div.appendChild(heading);
+    div.appendChild(document.createElement("br"));
+    div.appendChild(input);
+    div.appendChild(document.createElement("br"));
+    div.appendChild(id);
+    div.appendChild(status);
+    div.appendChild(saveButton);
+    div.appendChild(resetButton);
+
+    list.appendChild(div);
+  });
+
+  if (results.length > 30) {
+    const note = document.createElement("p");
+    note.textContent =
+      "検索結果が多いため、最初の30件を表示しています。";
+    list.appendChild(note);
+  }
+}
 
         if (excludeShorts) {
           status.textContent = `${currentVideos.length}件取得できたよ！(${shortLimit}秒以下を${currentExcludedVideos.length}件除外したよ。)`;
@@ -440,6 +641,7 @@ return `  {
 
       renderAddedPreview();
       renderManualVideoList();
+      renderTitleEditList();
 }
 
 function renderManualVideoList() {
