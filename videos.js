@@ -22,10 +22,10 @@ const videos = [
   duration: "22:41"
 },
   {
-  title: "2026年からの脱出する【マインクラフト】",
+  title: "年越ししたい3人 vs 絶対に終わらない大晦日【マインクラフト】",
   type: "動画",
-  members: [],
-  series: [],
+  members: ["じゃぱぱ","ヒロ","なおきり"],
+  series: ["脱出ゲーム"],
   collab: [],
   videoId: "P90aG3iCfrE",
   url: "https://www.youtube.com/watch?v=P90aG3iCfrE",
