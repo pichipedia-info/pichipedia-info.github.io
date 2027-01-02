@@ -4,7 +4,7 @@ const videos = [
   type: "動画",
   members: ["じゃぱぱ","のあ","たっつん","ゆあん","シヴァ","どぬく","うり","えと","ヒロ","なおきり","もふ"],
   series: ["殺人ピエロ"],
-  collab: ["May4","甘狼このみ","はるてぃー","ちょーく","ドズル社"],
+  collab: ["May4","ミリプロ","メメントリ","エンドラRTA軍団","ドズル社"],
   videoId: "cpsXIGwYfl8",
   url: "https://www.youtube.com/watch?v=cpsXIGwYfl8",
   date: "2027-01-01",
