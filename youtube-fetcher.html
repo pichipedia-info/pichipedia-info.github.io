@@ -250,15 +250,18 @@ if (data.error) {
 }
 
 // ★タイトル調査用
+        
+console.log("API取得動画ID一覧：", data.items.map(item => item.id));
+
 data.items.forEach(item => {
-  if (item.id === "P90aG3iCfRE") {
-    console.log("タイトル調査：", {
-      title: item.snippet.title,
-      localizedTitle: item.snippet.localized?.title,
-      defaultLanguage: item.snippet.defaultLanguage
-    });
-  }
+  console.log("APIタイトル情報：", {
+    videoId: item.id,
+    title: item.snippet.title,
+    localizedTitle: item.snippet.localized?.title,
+    defaultLanguage: item.snippet.defaultLanguage
+  });
 });
+
 
 data.items.forEach(item => {
   details[item.id] = {
