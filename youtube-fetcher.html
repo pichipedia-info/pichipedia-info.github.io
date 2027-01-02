@@ -234,12 +234,12 @@
       for (let i = 0; i < videoIds.length; i += 50) {
         const chunk = videoIds.slice(i, i + 50);
 
-        const url =
-          "&hl=ja" +
+        const url =          
           "https://www.googleapis.com/youtube/v3/videos" +
           "?part=snippet,contentDetails" +
           "&id=" + encodeURIComponent(chunk.join(",")) +
-          "&key=" + encodeURIComponent(API_KEY);
+          "&key=" + encodeURIComponent(API_KEY) +
+          "&hl=ja";
 
         const res = await fetch(url);
         const data = await res.json();
