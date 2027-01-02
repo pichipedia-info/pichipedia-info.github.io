@@ -244,24 +244,30 @@ const url =
 const res = await fetch(url);
 const data = await res.json();
 
-        if (data.error) {
-          throw new Error(data.error.message);
-        }
 
-        data.items.forEach(item => {
-          if (item.id === "P90aG3iCfRE") {
-  console.log("タイトル調査：", {
-    title: item.snippet.title,
-    localizedTitle: item.snippet.localized?.title,
-    defaultLanguage: item.snippet.defaultLanguage
-  });
+if (data.error) {
+  throw new Error(data.error.message);
 }
-          details[item.id] = {
-            title: decodeHtml(item.snippet.title),
-            date: item.snippet.publishedAt.slice(0, 10),
-            durationSeconds: parseDuration(item.contentDetails.duration)
-          };
-        });
+
+// ★タイトル調査用
+data.items.forEach(item => {
+  if (item.id === "P90aG3iCfRE") {
+    console.log("タイトル調査：", {
+      title: item.snippet.title,
+      localizedTitle: item.snippet.localized?.title,
+      defaultLanguage: item.snippet.defaultLanguage
+    });
+  }
+});
+
+data.items.forEach(item => {
+  details[item.id] = {
+    title: decodeHtml(item.snippet.title),
+    date: item.snippet.publishedAt.slice(0, 10),
+    durationSeconds: parseDuration(item.contentDetails.duration)
+  };
+});
+
       }
 
       return details;
