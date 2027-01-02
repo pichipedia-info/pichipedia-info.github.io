@@ -414,6 +414,19 @@ data.items.forEach(item => {
 
         renderOutputs();
         
+function renderTitleEditList() 
+        if (excludeShorts) {
+          status.textContent = `${currentVideos.length}件取得できたよ！(${shortLimit}秒以下を${currentExcludedVideos.length}件除外したよ。)`;
+        } else {
+          status.textContent = `${currentVideos.length}件取得できたよ！`;
+        }
+      } catch (error) {
+        console.error(error);
+        status.textContent = "取得に失敗しました: " + error.message;
+      }
+    }
+
+   
 function renderTitleEditList() {
   const list = document.getElementById("titleEditList");
   const search = document.getElementById("titleEditSearch");
@@ -550,19 +563,8 @@ function renderTitleEditList() {
     list.appendChild(note);
   }
 }
-
-        if (excludeShorts) {
-          status.textContent = `${currentVideos.length}件取得できたよ！(${shortLimit}秒以下を${currentExcludedVideos.length}件除外したよ。)`;
-        } else {
-          status.textContent = `${currentVideos.length}件取得できたよ！`;
-        }
-      } catch (error) {
-        console.error(error);
-        status.textContent = "取得に失敗しました: " + error.message;
-      }
-    }
-
-   function makeRows(videos) {
+    
+    function makeRows(videos) {
   const rows = [["title", "type", "members", "series", "collab", "videoId", "date", "duration"]];
 
   videos.forEach(v => {
